@@ -23,12 +23,11 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
-          cache-disabled: true
 
-      - name: Prepare Keystore and Firebase Config
+      - name: Fix Signing Config and Firebase Placeholder
         run: |
-          keytool -genkeypair -noprompt -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keystore /tmp/debug.keystore -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000
-          find . -type d -name "app" -exec cp /tmp/debug.keystore {}/debug.keystore \;
+          sed -i 's/signingConfigs.getByName("debugConfig")/signingConfigs.getByName("debug")/g' app/build.gradle.kts
+          sed -i 's/signingConfigs.debugConfig/signingConfigs.debug/g' app/build.gradle.kts
           mkdir -p app/src/main/res/values
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n<string name="default_web_client_id" translatable="false">https://googleusercontent.com</string>\n</resources>\n' > app/src/main/res/values/google_auth.xml
 
@@ -36,9 +35,9 @@ jobs:
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleDebug --no-configuration-cache
+            ./gradlew assembleDebug
           else
-            gradle assembleDebug --no-configuration-cache
+            gradle assembleDebug
           fi
 
       - name: Upload APK Artifact
@@ -46,4 +45,3 @@ jobs:
         with:
           name: Aditya-Sweets-App
           path: "**/build/outputs/apk/debug/*.apk"
-

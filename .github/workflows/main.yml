@@ -23,12 +23,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
+          cache-disabled: true
 
-      - name: Create Debug Keystore and Firebase Placeholder
+      - name: Prepare Keystore and Firebase Config
         run: |
-          rm -f app/debug.keystore
-          keytool -genkeypair -noprompt -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keystore app/debug.keystore -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000
-          ls -la app/debug.keystore
+          keytool -genkeypair -noprompt -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keystore /tmp/debug.keystore -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000
+          find . -type d -name "app" -exec cp /tmp/debug.keystore {}/debug.keystore \;
           mkdir -p app/src/main/res/values
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n<string name="default_web_client_id" translatable="false">https://googleusercontent.com</string>\n</resources>\n' > app/src/main/res/values/google_auth.xml
 
@@ -45,4 +45,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Aditya-Sweets-App
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/build/outputs/apk/debug/*.apk"
+

@@ -1,0 +1,6 @@
+{
+  "name": "Aditya Sweets & Namkeen",
+  "description": "Indian traditional sweets, namkeen, and hot snacks ordering app with Hindi/English support, exact weight-to-price calculator, WhatsApp & UPI ordering, and shopkeeper admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

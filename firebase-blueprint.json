@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Traditional sweet, namkeen, or hot snack item sold per kg or per piece.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string", "description": "Product name in English." },
+        "nameHi": { "type": "string", "description": "Product name in Hindi." },
+        "category": { "type": "string", "enum": ["SWEETS", "NAMKEEN", "HOT_SNACKS"] },
+        "pricingUnit": { "type": "string", "enum": ["PER_KG", "PER_PIECE"] },
+        "pricePaise": { "type": "integer", "description": "Price in paise (INR * 100) for 1 kg or 1 piece." },
+        "descriptionEn": { "type": "string" },
+        "descriptionHi": { "type": "string" },
+        "imageKey": { "type": "string", "description": "Local bundled drawable key or external URL." },
+        "inStock": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "sampleImage": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["nameEn", "nameHi", "category", "pricingUnit", "pricePaise", "inStock", "updatedAt"]
+    },
+    "ShopConfig": {
+      "title": "ShopConfig",
+      "description": "Shopkeeper-configured store info, charges, payment modes, and banners.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string" },
+        "address": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "openingHours": { "type": "string" },
+        "upiId": { "type": "string" },
+        "mapsUrl": { "type": "string" },
+        "packagingChargePaise": { "type": "integer" },
+        "deliveryChargePaise": { "type": "integer" },
+        "freeDeliveryAbovePaise": { "type": "integer" },
+        "deliveryEnabled": { "type": "boolean" },
+        "codEnabled": { "type": "boolean" },
+        "upiEnabled": { "type": "boolean" },
+        "packagingEnabled": { "type": "boolean" },
+        "festivalBannerEn": { "type": "string" },
+        "festivalBannerHi": { "type": "string" },
+        "loyaltyEnabled": { "type": "boolean" },
+        "loyaltyPointsPer100": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "deliveryEnabled", "codEnabled", "upiEnabled", "packagingEnabled", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile record isolated per authenticated UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "language": { "type": "string", "enum": ["EN", "HI"] },
+        "loyaltyPoints": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "language", "loyaltyPoints", "createdAt", "updatedAt"]
+    },
+    "SavedAddress": {
+      "title": "SavedAddress",
+      "description": "Customer delivery address stored under /users/{userId}/addresses.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "phone": { "type": "string" },
+        "addressLine": { "type": "string" },
+        "landmark": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "recipientName", "phone", "addressLine", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer sweet order with itemized summary and lifecycle status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryMode": { "type": "string", "enum": ["DELIVERY", "PICKUP"] },
+        "deliveryAddress": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["WHATSAPP", "COD", "UPI", "PAY_AT_PICKUP"] },
+        "paymentVerified": { "type": "boolean" },
+        "specialInstructions": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "PREPARING", "READY", "COMPLETED", "CANCELLED"] },
+        "subtotalPaise": { "type": "integer" },
+        "packagingChargePaise": { "type": "integer" },
+        "deliveryChargePaise": { "type": "integer" },
+        "grandTotalPaise": { "type": "integer" },
+        "itemsSummary": { "type": "string" },
+        "itemsJson": { "type": "string" },
+        "rating": { "type": "integer" },
+        "feedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderNumber", "customerName", "customerPhone", "deliveryMode", "paymentMethod", "paymentVerified", "status", "subtotalPaise", "packagingChargePaise", "deliveryChargePaise", "grandTotalPaise", "itemsSummary", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Wedding, birthday, festival, or catering bulk order enquiry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "eventType": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "eventDate": { "type": "string" },
+        "estimatedGuests": { "type": "integer" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "CONTACTED", "CLOSED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "eventType", "customerName", "phone", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront catalogue of sweets, namkeen, and hot snacks."
+    },
+    "/shopConfig/{configId}": {
+      "schema": { "$ref": "#/entities/ShopConfig" },
+      "description": "Storefront configuration document (main)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user private customer profile."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/SavedAddress" },
+      "description": "Per-user saved delivery addresses."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by userId with admin status updates."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Bulk & wedding catering enquiries."
+    }
+  }
+}

@@ -24,13 +24,11 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Create Debug Keystore
+      - name: Create Debug Keystore and Firebase Placeholder
         run: |
-          mkdir -p app
-          keytool -genkeypair -v -keystore app/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-
-      - name: Create Firebase Placeholder
-        run: |
+          rm -f app/debug.keystore
+          keytool -genkeypair -noprompt -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keystore app/debug.keystore -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000
+          ls -la app/debug.keystore
           mkdir -p app/src/main/res/values
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n<string name="default_web_client_id" translatable="false">https://googleusercontent.com</string>\n</resources>\n' > app/src/main/res/values/google_auth.xml
 
@@ -38,9 +36,9 @@ jobs:
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleDebug
+            ./gradlew assembleDebug --no-configuration-cache
           else
-            gradle assembleDebug
+            gradle assembleDebug --no-configuration-cache
           fi
 
       - name: Upload APK Artifact
